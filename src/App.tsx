@@ -595,20 +595,30 @@ export default function App() {
     if (!getToken || savingRef.current) return
     savingRef.current = true
     setSaving(true)
-    const working = cloudId
-      ? library.find((entry) => entry.source === `cloud/${cloudId}`)
-      : library.find((entry) => entry.id === currentId)
+    const working = library.find((entry) => entry.id === currentId)
     const title = working?.name ?? sketchTitle(sketch)
     try {
       const token = await getToken()
       if (!token) throw new Error('sign in to save boards in your account')
-      if (cloudId) {
-        await updateSave({ id: cloudId, title, sketch, parts, token })
+      let id = cloudId
+      if (id) {
+        await updateSave({ id, title, sketch, parts, token })
       } else {
-        const { id } = await createSave({ title, sketch, parts, token })
+        id = (await createSave({ title, sketch, parts, token })).id
         setCloudId(id)
         writeCloudId(id)
       }
+      // The board on screen is that account board from now on, so the next Save
+      // edits it and "Your sketches" shows the account board alone instead of a
+      // local copy of it beside the one it was saved as.
+      const cloudSource = `cloud/${id}`
+      setLibrary((prev) => {
+        const next = prev.map((entry) =>
+          entry.id === currentId ? { ...entry, source: cloudSource, draft: false } : entry,
+        )
+        writeLibrary(next)
+        return next
+      })
       await refreshCloud()
       const done = `Saved “${title}” to your account.`
       pushLine('success', done)
