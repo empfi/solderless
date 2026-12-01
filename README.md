@@ -4,6 +4,8 @@ An Arduino Uno and breadboard simulator in the browser: write a sketch, wire
 parts to the board, and watch the circuit run. Boards are kept on the device,
 and can be published to a public gallery.
 
+Live at [solderless.pages.dev](https://solderless.pages.dev).
+
 ## Run locally
 
 ```sh
@@ -18,22 +20,28 @@ works without them, sign-in and the gallery do not.
 
 ## Deploy to Cloudflare Pages
 
+One-time setup:
+
 ```sh
 bunx wrangler login
-bunx wrangler d1 create solderless      # once; copy the id into wrangler.jsonc
-bun run db:migrate:remote
 bunx wrangler pages project create solderless --production-branch master
-bun run deploy                          # typecheck, build, upload dist/
+bunx wrangler d1 create solderless      # put the id in wrangler.jsonc and wrangler.pages.jsonc
+bun run db:migrate:remote
+bunx wrangler pages secret put CLERK_PUBLISHABLE_KEY --project-name solderless
 ```
 
-Then, in the Pages project settings:
+Then, for every release:
 
-- **D1 binding**: `DB` -> the `solderless` database.
-- **Variables**: `CLERK_PUBLISHABLE_KEY` (`pk_live_...`) for the API.
-- **Build variable** (only if Pages builds instead of `bun run deploy`):
-  `VITE_CLERK_PUBLISHABLE_KEY`.
+```sh
+bun run deploy    # typecheck, build, upload dist/ with its Functions
+```
 
-The API runs as a Pages Function in `functions/api/`, sharing its code with the
+`wrangler.pages.jsonc` declares the Pages project (D1 binding included);
+`scripts/deploy-pages.mjs` points `wrangler pages deploy` at it, because
+wrangler only reads `wrangler.jsonc` by default. The build embeds
+`VITE_CLERK_PUBLISHABLE_KEY`, so set it to the production key before deploying.
+
+The API runs as a Pages Function in `functions/`, sharing its code with the
 Worker used in development (`worker/`).
 
 ## Checks

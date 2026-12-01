@@ -1,0 +1,17 @@
+{
+  // The Pages project: `wrangler pages deploy` reads this file through the
+  // redirect that scripts/deploy-pages.mjs writes, and syncs the bindings below
+  // to the project on every deploy. wrangler.jsonc stays the local dev config.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "solderless",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-11-11",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "solderless",
+      "database_id": "65e4d85c-0562-4c0a-abcf-a1320a0270ca",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

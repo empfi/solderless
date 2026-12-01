@@ -12,7 +12,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "pages:dev": "wrangler pages dev dist --port 8788 --d1 DB=65e4d85c-0562-4c0a-abcf-a1320a0270ca",
-    "deploy": "bun run typecheck && bun run build && wrangler pages deploy dist --project-name solderless --branch master"
+    "deploy": "bun run typecheck && bun run build && bun scripts/deploy-pages.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
