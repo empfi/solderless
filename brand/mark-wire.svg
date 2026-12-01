@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Solderless - mark 2 "wire": one jumper wire, two holes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Solderless">
+  <path d="M6.5 22.5C6.5 13.2 10.8 8.5 16 8.5s9.5 4.7 9.5 14" fill="none" stroke="#2f8f83" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="6.5" cy="22.5" r="2.4" fill="#2f8f83"/>
+  <circle cx="25.5" cy="22.5" r="2.4" fill="#2f8f83"/>
+</svg>

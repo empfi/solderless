@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Solderless - mark 4 "chip": the microcontroller, refined. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Solderless">
+  <rect x="9.5" y="9.5" width="13" height="13" rx="2.6" fill="none" stroke="#2f8f83" stroke-width="2.4"/>
+  <path d="M13 9.5v-4M16 9.5v-4M19 9.5v-4M13 22.5v4M16 22.5v4M19 22.5v4M9.5 13h-4M9.5 16h-4M9.5 19h-4M22.5 13h4M22.5 16h4M22.5 19h4"
+        stroke="#2f8f83" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

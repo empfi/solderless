@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Solderless - mark 5 "monogram": an S drawn as one bent wire. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Solderless">
+  <path d="M22.6 10.4c-1.4-2.5-3.9-4-6.7-4-3.5 0-6 2-6 4.8 0 2.6 2.3 3.7 6.2 4.6 4 .9 6.3 2.2 6.3 5 0 3.2-2.8 5.3-6.6 5.3-3 0-5.6-1.4-7-3.8"
+        fill="none" stroke="#2f8f83" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="22.6" cy="10.4" r="2.1" fill="#2f8f83"/>
+  <circle cx="8.8" cy="22.3" r="2.1" fill="#2f8f83"/>
+</svg>

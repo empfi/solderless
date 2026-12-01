@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# local scratch: chat attachments, captured setups, host-specific manifests
+.cloud-attachments/
+.freebuff/
+deploy.json
+breadboard-button-fix.json

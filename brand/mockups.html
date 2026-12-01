@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solderless - logo directions</title>
+    <style>
+      :root {
+        --teal: #2f8f83;
+        --ink: #322f2a;
+        --soft: #6b655b;
+        --faint: #9a9385;
+        --paper: #f3efe6;
+        --surface: #fffdf9;
+        --line: #e6e0d3;
+        --line-strong: #d9d2c2;
+        --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 56px 28px 96px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        color: var(--teal);
+        font-weight: 600;
+      }
+
+      h1 {
+        margin: 8px 0 10px;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+
+      .lead {
+        max-width: 58ch;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--soft);
+      }
+
+      .card {
+        margin-top: 26px;
+        padding: 20px 22px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(40, 34, 24, 0.04);
+      }
+
+      .card-head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-bottom: 16px;
+      }
+
+      .card-head h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .card-head p {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--faint);
+      }
+
+      .variants {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+        gap: 12px;
+      }
+
+      .tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 118px;
+        padding: 14px 18px;
+        background: #faf7f0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      .tile.rev {
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+
+      .tile.dark {
+        background: #22302d;
+        border-color: #22302d;
+      }
+
+      .tile.sizes {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .size-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+      }
+
+      .size-note {
+        font-size: 10.5px;
+        letter-spacing: 0.03em;
+        color: var(--faint);
+      }
+
+      .mark {
+        display: block;
+        color: var(--teal);
+      }
+
+      .wordmark {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.022em;
+      }
+
+      .light {
+        color: #fffdf9;
+      }
+
+      .appbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 8px 12px;
+        background: #fffdf9;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+      }
+
+      .appbar .wordmark {
+        font-size: 13.5px;
+      }
+
+      .appbar .mark {
+        width: 24px;
+        height: 24px;
+      }
+
+      .spacer {
+        flex: 1;
+      }
+
+      .pill {
+        padding: 5px 12px;
+        font-size: 12px;
+        color: var(--soft);
+        border: 1px solid var(--line-strong);
+        border-radius: 7px;
+      }
+
+      .pill.primary {
+        color: #fff;
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+
+      .caption {
+        margin: 12px 0 2px;
+        font-size: 11.5px;
+        color: var(--faint);
+      }
+
+      footer {
+        margin-top: 34px;
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--faint);
+      }
+
+      footer code {
+        font-size: 11.5px;
+        color: var(--soft);
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="m-trace" viewBox="0 0 32 32">
+        <rect x="1" y="1" width="30" height="30" rx="8.5" fill="currentColor" />
+        <g fill="var(--alt, #fffdf9)" opacity="0.45">
+          <circle cx="10.5" cy="10.5" r="1.5" />
+          <circle cx="16" cy="10.5" r="1.5" />
+          <circle cx="21.5" cy="10.5" r="1.5" />
+          <circle cx="10.5" cy="16" r="1.5" />
+          <circle cx="16" cy="16" r="1.5" />
+          <circle cx="21.5" cy="16" r="1.5" />
+          <circle cx="10.5" cy="21.5" r="1.5" />
+          <circle cx="16" cy="21.5" r="1.5" />
+          <circle cx="21.5" cy="21.5" r="1.5" />
+        </g>
+        <path d="M10.5 21.5 16 16 21.5 10.5" fill="none" stroke="var(--alt, #fffdf9)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="10.5" cy="21.5" r="2.2" fill="var(--alt, #fffdf9)" />
+        <circle cx="21.5" cy="10.5" r="2.2" fill="var(--alt, #fffdf9)" />
+      </symbol>
+
+      <symbol id="m-wire" viewBox="0 0 32 32">
+        <path d="M6.5 22.5C6.5 13.2 10.8 8.5 16 8.5s9.5 4.7 9.5 14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="6.5" cy="22.5" r="2.4" fill="currentColor" />
+        <circle cx="25.5" cy="22.5" r="2.4" fill="currentColor" />
+      </symbol>
+
+      <symbol id="m-joint" viewBox="0 0 32 32">
+        <path d="M16 24v5.2" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <circle cx="16" cy="14.6" r="9.6" fill="currentColor" />
+        <ellipse cx="12.6" cy="11.2" rx="3" ry="2.2" fill="var(--alt, #fffdf9)" opacity="0.55" transform="rotate(-18 12.6 11.2)" />
+      </symbol>
+
+      <symbol id="m-chip" viewBox="0 0 32 32">
+        <rect x="9.5" y="9.5" width="13" height="13" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.4" />
+        <path d="M13 9.5v-4M16 9.5v-4M19 9.5v-4M13 22.5v4M16 22.5v4M19 22.5v4M9.5 13h-4M9.5 16h-4M9.5 19h-4M22.5 13h4M22.5 16h4M22.5 19h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="m-monogram" viewBox="0 0 32 32">
+        <path d="M22.6 10.4c-1.4-2.5-3.9-4-6.7-4-3.5 0-6 2-6 4.8 0 2.6 2.3 3.7 6.2 4.6 4 .9 6.3 2.2 6.3 5 0 3.2-2.8 5.3-6.6 5.3-3 0-5.6-1.4-7-3.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <circle cx="22.6" cy="10.4" r="2.1" fill="currentColor" />
+        <circle cx="8.8" cy="22.3" r="2.1" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <main>
+      <p class="eyebrow">Solderless</p>
+      <h1>Logo directions</h1>
+      <p class="lead">
+        Five marks drawn on the same 32 px grid, in the app's teal on its cream. Every shape is a stroke or
+        a circle, so nothing turns to mush at 16 px. Below each one: the mark alone, the lockup, a reversed
+        version, the size ladder, and how it sits in the app bar.
+      </p>
+
+      <!-- 1 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>1. Trace</h2>
+          <p>A board with one wire routed across it. The most literal reading of the product.</p>
+        </div>
+        <div class="variants">
+          <div class="tile">
+            <svg class="mark" style="width: 88px; height: 88px"><use href="#m-trace" /></svg>
+          </div>
+          <div class="tile">
+            <svg class="mark" style="width: 28px; height: 28px"><use href="#m-trace" /></svg>
+            <span class="wordmark">Solderless</span>
+          </div>
+          <div class="tile rev">
+            <svg class="mark light" style="width: 28px; height: 28px; color: #fffdf9; --alt: #2f8f83"><use href="#m-trace" /></svg>
+            <span class="wordmark light">Solderless</span>
+          </div>
+          <div class="tile sizes">
+            <div class="size-row">
+              <svg class="mark" style="width: 16px; height: 16px"><use href="#m-trace" /></svg>
+              <svg class="mark" style="width: 24px; height: 24px"><use href="#m-trace" /></svg>
+              <svg class="mark" style="width: 32px; height: 32px"><use href="#m-trace" /></svg>
+              <svg class="mark" style="width: 48px; height: 48px"><use href="#m-trace" /></svg>
+            </div>
+            <span class="size-note">16, 24, 32, 48 px</span>
+          </div>
+        </div>
+        <div class="appbar">
+          <svg class="mark"><use href="#m-trace" /></svg>
+          <span class="wordmark">Solderless</span>
+          <span class="spacer"></span>
+          <span class="pill">Save</span>
+          <span class="pill primary">Run</span>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>2. Wire</h2>
+          <p>One jumper between two holes. Quietest of the set, and the easiest to redraw by hand.</p>
+        </div>
+        <div class="variants">
+          <div class="tile">
+            <svg class="mark" style="width: 88px; height: 88px"><use href="#m-wire" /></svg>
+          </div>
+          <div class="tile">
+            <svg class="mark" style="width: 28px; height: 28px"><use href="#m-wire" /></svg>
+            <span class="wordmark">Solderless</span>
+          </div>
+          <div class="tile rev">
+            <svg class="mark" style="width: 28px; height: 28px; color: #fffdf9"><use href="#m-wire" /></svg>
+            <span class="wordmark light">Solderless</span>
+          </div>
+          <div class="tile sizes">
+            <div class="size-row">
+              <svg class="mark" style="width: 16px; height: 16px"><use href="#m-wire" /></svg>
+              <svg class="mark" style="width: 24px; height: 24px"><use href="#m-wire" /></svg>
+              <svg class="mark" style="width: 32px; height: 32px"><use href="#m-wire" /></svg>
+              <svg class="mark" style="width: 48px; height: 48px"><use href="#m-wire" /></svg>
+            </div>
+            <span class="size-note">16, 24, 32, 48 px</span>
+          </div>
+        </div>
+        <div class="appbar">
+          <svg class="mark"><use href="#m-wire" /></svg>
+          <span class="wordmark">Solderless</span>
+          <span class="spacer"></span>
+          <span class="pill">Save</span>
+          <span class="pill primary">Run</span>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>3. Joint</h2>
+          <p>A solder joint on a lead, with one highlight. On the nose for the name; a little more generic.</p>
+        </div>
+        <div class="variants">
+          <div class="tile">
+            <svg class="mark" style="width: 88px; height: 88px"><use href="#m-joint" /></svg>
+          </div>
+          <div class="tile">
+            <svg class="mark" style="width: 28px; height: 28px"><use href="#m-joint" /></svg>
+            <span class="wordmark">Solderless</span>
+          </div>
+          <div class="tile dark">
+            <svg class="mark" style="width: 28px; height: 28px; color: #fffdf9; --alt: #22302d"><use href="#m-joint" /></svg>
+            <span class="wordmark light">Solderless</span>
+          </div>
+          <div class="tile sizes">
+            <div class="size-row">
+              <svg class="mark" style="width: 16px; height: 16px"><use href="#m-joint" /></svg>
+              <svg class="mark" style="width: 24px; height: 24px"><use href="#m-joint" /></svg>
+              <svg class="mark" style="width: 32px; height: 32px"><use href="#m-joint" /></svg>
+              <svg class="mark" style="width: 48px; height: 48px"><use href="#m-joint" /></svg>
+            </div>
+            <span class="size-note">16, 24, 32, 48 px</span>
+          </div>
+        </div>
+        <div class="appbar">
+          <svg class="mark"><use href="#m-joint" /></svg>
+          <span class="wordmark">Solderless</span>
+          <span class="spacer"></span>
+          <span class="pill">Save</span>
+          <span class="pill primary">Run</span>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>4. Chip</h2>
+          <p>The microcontroller with its pins. This is the mark the app ships today, redrawn cleaner.</p>
+        </div>
+        <div class="variants">
+          <div class="tile">
+            <svg class="mark" style="width: 88px; height: 88px"><use href="#m-chip" /></svg>
+          </div>
+          <div class="tile">
+            <svg class="mark" style="width: 28px; height: 28px"><use href="#m-chip" /></svg>
+            <span class="wordmark">Solderless</span>
+          </div>
+          <div class="tile rev">
+            <svg class="mark" style="width: 28px; height: 28px; color: #fffdf9"><use href="#m-chip" /></svg>
+            <span class="wordmark light">Solderless</span>
+          </div>
+          <div class="tile sizes">
+            <div class="size-row">
+              <svg class="mark" style="width: 16px; height: 16px"><use href="#m-chip" /></svg>
+              <svg class="mark" style="width: 24px; height: 24px"><use href="#m-chip" /></svg>
+              <svg class="mark" style="width: 32px; height: 32px"><use href="#m-chip" /></svg>
+              <svg class="mark" style="width: 48px; height: 48px"><use href="#m-chip" /></svg>
+            </div>
+            <span class="size-note">16, 24, 32, 48 px</span>
+          </div>
+        </div>
+        <div class="appbar">
+          <svg class="mark"><use href="#m-chip" /></svg>
+          <span class="wordmark">Solderless</span>
+          <span class="spacer"></span>
+          <span class="pill">Save</span>
+          <span class="pill primary">Run</span>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>5. Monogram</h2>
+          <p>An S drawn as one bent wire, with its two cut ends. Best where the name also appears.</p>
+        </div>
+        <div class="variants">
+          <div class="tile">
+            <svg class="mark" style="width: 88px; height: 88px"><use href="#m-monogram" /></svg>
+          </div>
+          <div class="tile">
+            <svg class="mark" style="width: 28px; height: 28px"><use href="#m-monogram" /></svg>
+            <span class="wordmark">Solderless</span>
+          </div>
+          <div class="tile rev">
+            <svg class="mark" style="width: 28px; height: 28px; color: #fffdf9"><use href="#m-monogram" /></svg>
+            <span class="wordmark light">Solderless</span>
+          </div>
+          <div class="tile sizes">
+            <div class="size-row">
+              <svg class="mark" style="width: 16px; height: 16px"><use href="#m-monogram" /></svg>
+              <svg class="mark" style="width: 24px; height: 24px"><use href="#m-monogram" /></svg>
+              <svg class="mark" style="width: 32px; height: 32px"><use href="#m-monogram" /></svg>
+              <svg class="mark" style="width: 48px; height: 48px"><use href="#m-monogram" /></svg>
+            </div>
+            <span class="size-note">16, 24, 32, 48 px</span>
+          </div>
+        </div>
+        <div class="appbar">
+          <svg class="mark"><use href="#m-monogram" /></svg>
+          <span class="wordmark">Solderless</span>
+          <span class="spacer"></span>
+          <span class="pill">Save</span>
+          <span class="pill primary">Run</span>
+        </div>
+      </section>
+
+      <footer>
+        Teal <code>#2f8f83</code>, ink <code>#322f2a</code>, cream <code>#fffdf9</code> - the app's own palette.
+        Each mark is also a standalone file: <code>brand/mark-trace.svg</code>, <code>mark-wire.svg</code>,
+        <code>mark-joint.svg</code>, <code>mark-chip.svg</code>, <code>mark-monogram.svg</code>.
+      </footer>
+    </main>
+  </body>
+</html>

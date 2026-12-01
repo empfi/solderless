@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "solderless",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-11",
+  "dev": {
+    "port": 8787
+  },
+  // The built app, so `wrangler deploy` ships the site and the API together.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  // Local development keeps its data in .wrangler/state; --remote uses this
+  // database in the Cloudflare account.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "solderless",
+      "database_id": "65e4d85c-0562-4c0a-abcf-a1320a0270ca",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
