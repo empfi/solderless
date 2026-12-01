@@ -37,6 +37,13 @@ Then, for every release:
 bun run deploy    # typecheck, build, upload dist/ with its Functions
 ```
 
+A push to `master` deploys the same way: `.github/workflows/deploy.yml` runs it
+on GitHub. Two repository secrets are needed, under Settings > Secrets and
+variables > Actions:
+
+- `CLOUDFLARE_API_TOKEN`, a token with the Cloudflare Pages permission (Edit).
+- `VITE_CLERK_PUBLISHABLE_KEY`, because the cloud build has no `.env.production`.
+
 `wrangler.pages.jsonc` declares the Pages project (D1 binding included);
 `scripts/deploy-pages.mjs` points `wrangler pages deploy` at it, because
 wrangler only reads `wrangler.jsonc` by default.

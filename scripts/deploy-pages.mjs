@@ -1,7 +1,7 @@
 // `wrangler pages deploy` only reads ./wrangler.jsonc, so the Pages settings
 // live in wrangler.pages.jsonc and this points wrangler at them for one deploy.
 import { execSync } from 'node:child_process'
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
 // The key is baked into the build, so this is what the deployed site will use.
 const bundled = readdirSync('dist/assets')
@@ -18,7 +18,8 @@ if (!keys.some((key) => key.startsWith('pk_live_'))) {
 }
 
 const redirect = '.wrangler/deploy/config.json'
-mkdirSync('.wrangler/deploy', { recursive: true })
+// The folder outlives the redirect, and Bun throws EEXIST if it is already there.
+if (!existsSync('.wrangler/deploy')) mkdirSync('.wrangler/deploy', { recursive: true })
 writeFileSync(redirect, JSON.stringify({ configPath: '../../wrangler.pages.jsonc' }))
 
 try {
