@@ -111,7 +111,9 @@ export function newLocal(sketch: string, parts: Part[], source?: string): LocalS
 export function ensureLibrary(sketch: string, parts: Part[]): LocalSketch[] {
   const list = savedLibrary()
   if (list.length > 0) return list
-  const first = newLocal(sketch, parts)
+  // The starter is the editor's working copy, not a saved sketch: it stays a
+  // draft, so the start page is empty until the first edit makes a board.
+  const first = { ...newLocal(sketch, parts), draft: true }
   writeLibrary([first])
   return [first]
 }

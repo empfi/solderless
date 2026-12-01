@@ -496,7 +496,9 @@ export default function App() {
         remaining.find((entry) => !entry.draft && !entry.source?.startsWith('cloud/')) ??
         remaining[0]
       if (!next) {
-        const fresh = newLocal(DEFAULT_SKETCH, DEFAULT_PARTS)
+        // Nothing left to show but the editor still needs a board: a draft, so
+        // an untouched starter does not reappear as a card.
+        const fresh = { ...newLocal(DEFAULT_SKETCH, DEFAULT_PARTS), draft: true }
         setLibrary((prev) => {
           const list = [fresh, ...prev]
           writeLibrary(list)
