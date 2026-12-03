@@ -412,17 +412,26 @@ export default function App() {
    */
   const openFromGallery = useCallback(
     (next: { title: string; sketch: string; parts: Part[] }, source?: string) => {
+      const listingId = source?.startsWith('s/') ? source.slice(2) : null
+      // A listing that was published from a board you still have opens that
+      // board, instead of a second copy of it landing in "Your sketches".
+      const same = (entry: LocalSketch) =>
+        entry.source === source || (listingId !== null && entry.publishedId === listingId)
       const existing = source
-        ? (savedLibrary().find((entry) => entry.source === source) ??
-          library.find((entry) => entry.source === source))
+        ? (savedLibrary().find(same) ?? library.find(same))
         : undefined
       dropDrafts(existing?.id)
       if (existing) {
+        // It opens as it was left, with its account link, so the gallery copy
+        // does not replace the working copy of an account board.
+        loadSetup({ sketch: existing.sketch, parts: existing.parts })
         setCurrentId(existing.id)
+        const saved = existing.source?.startsWith('cloud/') ? existing.source.slice(6) : null
+        setCloudId(saved)
+        writeCloudId(saved)
       } else {
         // It keeps the listing's name, so a copy of "Blink" is called Blink
         // even when the sketch's own first comment says something else.
-        const listingId = source?.startsWith('s/') ? source.slice(2) : null
         const copy = {
           ...newLocal(next.sketch, next.parts, source),
           name: next.title,
@@ -437,11 +446,11 @@ export default function App() {
           return list
         })
         setCurrentId(copy.id)
+        setCloudId(null)
+        writeCloudId(null)
+        loadSetup(next)
         pushLine('success', `Opened “${next.title}” - it joins your sketches once you change it.`)
       }
-      setCloudId(null)
-      writeCloudId(null)
-      loadSetup(next)
       // A shared link becomes the editor in place, so Back leaves the board.
       navigate('/editor', Boolean(source))
     },
@@ -780,9 +789,9 @@ export default function App() {
           notify('error', `Import failed - ${result.error}`)
           return
         }
+        // The file replaces the board on screen, so an account board keeps its
+        // link and Save updates it rather than adding a second one beside it.
         loadSetup(result)
-        setCloudId(null)
-        writeCloudId(null)
         const lines = result.sketch.split('\n').length
         const text = `Loaded ${file.name} - ${result.parts.length} part${result.parts.length === 1 ? '' : 's'} and ${lines} line${lines === 1 ? '' : 's'} of code.`
         pushLine('success', text)
